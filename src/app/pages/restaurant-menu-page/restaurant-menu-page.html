@@ -1,0 +1,18 @@
+@if (restaurant) {
+    <h1>{{ restaurant.name }}</h1>
+  
+    <h2>Productos</h2>
+  
+    <ul>
+      @for (p of products; track p.id) {
+        <li>
+          <a [routerLink]="['/product', p.id]">
+            {{ p.name }} - ${{ p.price }}
+          </a>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>Restaurant no encontrado</p>
+  }
+   
