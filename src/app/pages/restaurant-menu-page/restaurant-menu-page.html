@@ -1,18 +1,30 @@
-@if (restaurant) {
-    <h1>{{ restaurant.name }}</h1>
+<app-header></app-header>
+
+<div class="menu-grid">
+    <div
+      class="dish-card"
+      *ngFor="let dish of dishes"
+      (click)="openDish(dish)"
+    >
+      <img [src]="dish.image" alt="plato" />
+      <h3>{{ dish.name }}</h3>
+      <p class="price">$ {{ dish.price }}</p>
+    </div>
+  </div>
   
-    <h2>Productos</h2>
+  <!-- MODAL / ZOOM -->
+  <div class="overlay" *ngIf="selectedDish">
+    <div class="dish-detail">
+      <button class="close" (click)="closeDish()">×</button>
   
-    <ul>
-      @for (p of products; track p.id) {
-        <li>
-          <a [routerLink]="['/product', p.id]">
-            {{ p.name }} - ${{ p.price }}
-          </a>
-        </li>
-      }
-    </ul>
-  } @else {
-    <p>Restaurant no encontrado</p>
-  }
+      <img [src]="selectedDish.image" />
+      <h2>{{ selectedDish.name }}</h2>
+  
+      <div class="sizes">
+        <div *ngFor="let s of selectedDish.sizes">
+          {{ s.label }} – ${{ s.price }}
+        </div>
+      </div>
+    </div>
+  </div>
    

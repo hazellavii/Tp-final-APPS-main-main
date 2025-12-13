@@ -1,5 +1,33 @@
-<nav>
-    <a routerLink="/">Home</a>
-    <a routerLink="/dashboard">Dashboard</a>
-  </nav>
+<header>
+    <h1>CaPrEx</h1>
+    <div class="menu-btn" (click)="toggleMenu()">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </header>
   
+  <!-- horarios -->
+  <div class="local-status" [class.hide]="hideStatusBar">
+    Horarios del local. 
+    <a href="#" class="link" (click)="openModal($event)"> Ver horarios</a>
+    </div>
+  
+  <!-- right menu -->
+  <div class="side-menu" [class.active]="menuOpen">
+    <a routerLink="/login">Iniciar Sesión</a>
+    <a href="#">Mis Pedidos</a>
+  </div>
+  
+  <!-- MODAL HORARIOS -->
+  <div class="modal" [style.display]="modalOpen ? 'flex' : 'none'">
+    <div class="modal-content">
+      <span class="close" (click)="closeModal()">&times;</span>
+      <h3>Horarios:</h3>
+      <ul>
+        <li>Lunes a Viernes: 12:00 - 23:00</li>
+        <li>Sábados: 13:00 - 00:00</li>
+        <li>Domingos: Cerrado</li>
+      </ul>
+    </div>
+  </div>

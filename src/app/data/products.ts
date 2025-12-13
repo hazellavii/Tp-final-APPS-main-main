@@ -1,4 +1,4 @@
-export const PRODUCTS = [
+export const PRODUCTS: any[] = [
     {
       id: 1,
       restaurantId: 1,
@@ -13,12 +13,8 @@ export const PRODUCTS = [
       price: 5500,
       category: "Pizzas",
     },
-    {
-      id: 3,
-      restaurantId: 2,
-      name: "Sushi Roll",
-      price: 6500,
-      category: "Sushi",
-    },
   ];
+  
+  
+
   
