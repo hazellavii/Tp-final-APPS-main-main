@@ -4,4 +4,5 @@ export interface Restaurant {
     name: string;
     image: string;
     categories: string[];
+    location: string;
   }

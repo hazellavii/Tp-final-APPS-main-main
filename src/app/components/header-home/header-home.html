@@ -1,0 +1,11 @@
+<header class="home-header">
+  <div class="left">
+    <button class="menu-btn" (click)="toggleMenu()">☰</button>
+    <span class="app-name">HEBELLLLL</span>
+  </div>
+</header>
+
+<div class="dropdown" *ngIf="menuOpen">
+  <a routerLink="/login">Iniciar sesión</a>
+  <a routerLink="/register">Registrarse</a>
+</div>

@@ -1,4 +1,6 @@
 <header>
+  <span (click)="goHome()">←</span>
+
     <h1>CaPrEx</h1>
     <div class="menu-btn" (click)="toggleMenu()">
       <div></div>
@@ -15,6 +17,8 @@
   
   <!-- right menu -->
   <div class="side-menu" [class.active]="menuOpen">
+
+    <button class="close-menu" (click)="closeMenu()">×</button>
     <a routerLink="/login">Iniciar Sesión</a>
     <a href="#">Mis Pedidos</a>
   </div>

@@ -1,30 +1,188 @@
-<app-header></app-header>
+<app-header-menu
+    [restaurant]="restaurant">
+</app-header-menu>
 
-<div class="menu-grid">
-    <div
-      class="dish-card"
-      *ngFor="let dish of dishes"
-      (click)="openDish(dish)"
-    >
-      <img [src]="dish.image" alt="plato" />
-      <h3>{{ dish.name }}</h3>
-      <p class="price">$ {{ dish.price }}</p>
-    </div>
+<h1 *ngIf="restaurant">
+    {{restaurant.name}}
+</h1>
+
+<div class="categories">
+    <button
+      (click)="setCategory('pizzas')"
+      [class.active]="activeCategory === 'pizzas'">
+    Pizzas
+    </button>
+  
+    <button
+      (click)="setCategory('pastas')"
+      [class.active]="activeCategory === 'pastas'">
+      Pastas
+    </button>
+
+    <button
+      (click)="setCategory('postres')"
+      [class.active]="activeCategory === 'postres'">
+      Postres
+    </button>
+  
+    <button
+      (click)="setCategory('combos')"
+      [class.active]="activeCategory === 'combos'">
+      Combos
+    </button>
+
+    <button
+      (click)="setCategory('vinos')"
+      [class.active]="activeCategory === 'vinos'">
+      Vinos
+    </button>
+
+    <button
+      (click)="setCategory('bebidas')"
+      [class.active]="activeCategory === 'bebidas'">
+      Bebidas
+    </button>
+
   </div>
-  
-  <!-- MODAL / ZOOM -->
-  <div class="overlay" *ngIf="selectedDish">
-    <div class="dish-detail">
-      <button class="close" (click)="closeDish()">×</button>
-  
-      <img [src]="selectedDish.image" />
-      <h2>{{ selectedDish.name }}</h2>
-  
-      <div class="sizes">
-        <div *ngFor="let s of selectedDish.sizes">
-          {{ s.label }} – ${{ s.price }}
-        </div>
+
+<!--  PIZZAS -->
+ <div **ngIf="activeCategory === 'pizzas'">
+
+<h2 class="section-title">Pizzas</h2>
+<div class="menu-grid">
+
+  <div class="dish-card" (click)="openDish('food1')">
+    <img src="/pizza1.jpeg"/>
+    <h3>Cheese Pizza</h3>
+    <p class="price">$3500</p>
+  </div>
+
+  <div class="dish-card" (click)="openDish('food2')">
+    <img src="/pizza2.jpeg" />
+    <h3>Mushroom Pizza</h3>
+    <p class="price">$2800</p>
+  </div>
+
+  <div class="dish-card" (click)="openDish('food3')">
+    <img src="/pizza3.jpeg" />
+    <h3>Margarita Pizza</h3>
+    <p class="price">$3500</p>
+  </div>
+
+  <div class="dish-card" (click)="openDish('food4')">
+    <img src="/pizza4.jpeg" />
+    <h3>Bacon & Pepparoni Pizza</h3>
+    <p class="price">$3500</p>
+  </div>
+
+  <div class="dish-card" (click)="openDish('food5')">
+    <img src="/pizza5.jpeg" />
+    <h3>Pizza Prosciutto</h3>
+    <p class="price">$3500</p>
+  </div>
+
+  <div class="dish-card" (click)="openDish('food6')">
+    <img src="/pizza6.jpeg" />
+    <h3>Chicken Pizza</h3>
+    <p class="price">$3500</p>
+  </div>
+
+  <div class="dish-card" (click)="openDish('food7')">
+    <img src="/pizza7.jpeg" />
+    <h3>Broccoli Veg Pizza</h3>
+    <p class="price">$3500</p>
+  </div>
+
+  <div class="dish-card" (click)="openDish('food8')">
+    <img src="/pizza8.jpeg" />
+    <h3>Veggie Pizza</h3>
+    <p class="price">$3500</p>
+  </div>
+</div>
+
+</div>
+
+<!--  PASTAS -->
+<div **ngIf="activeCategory === 'pastas'">
+
+<h2 class="section-title">Pastas</h2>
+<div class="menu-grid">
+
+    <div class="dish-card" (click)="openDish('food9')">
+        <img src="/pasta1.jpeg" />
+        <h3>Creamy Tomato Pasta</h3>
+        <p class="price">$3500</p>
+      </div>
+
+      <div class="dish-card" (click)="openDish('food10')">
+        <img src="/pasta2.jpeg" />
+        <h3>Parmesian Chicken Pasta</h3>
+        <p class="price">$3500</p>
+      </div>
+
+      <div class="dish-card" (click)="openDish('food11')">
+        <img src="/pasta3.jpeg" />
+        <h3>Pasta de Rucula</h3>
+        <p class="price">$3500</p>
+      </div>
+      
+  <div class="dish-card" (click)="openDish('food12')">
+    <img src="/pasta4.jpeg" />
+    <h3>Vodka Pasta </h3>
+    <p class="price">$3500</p>
+  </div>
+</div>
+</div>
+
+
+<!-- COMBOS -->
+<div **ngIf="activeCategory === 'combos'">
+
+<h2 class="section-title">Combos</h2>
+<div class="menu-grid">
+
+  <div class="dish-card" (click)="openDish('food13')">
+    <img src="/halfpizza.jpeg" />
+    <h3>Half & Half Pizza</h3>
+    <p class="price">$3500</p>
+  </div>
+
+  <div class="dish-card" (click)="openDish('food14')">
+    <img src="/hlf&hlf.jpeg" />
+    <h3>Half Pasta & Pizza</h3>
+    <p class="price">$3500</p>
+  </div>
+
+  <div class="dish-card" (click)="openDish('food15')">
+    <img src="/halfpasta.jpeg" />
+    <h3>Half & Half Pasta</h3>
+    <p class="price">$3500</p>
+  </div>
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" *ngIf="selectedDish">
+  <div class="dish-detail">
+    <button class="close" (click)="closeDish()">×</button>
+
+    <img [src]="selectedDish.image" />
+    <h2>{{ selectedDish.name }}</h2>
+
+    <div class="sizes">
+      <div *ngFor="let s of selectedDish.sizes">
+        {{ s.label }} – ${{ s.price }}
       </div>
     </div>
+
+    <div class="quantity-control">
+        <button (click)="decrease()">−</button>
+        <span>{{ quantity }}</span>
+        <button (click)="increase()">+</button>
+      </div>
+
+      <button class="add-cart">
+        Agregar al carrito
+      </button>
   </div>
-   
+</div>

@@ -1,1 +1,23 @@
+<app-header-home></app-header-home>
 
+<div class="home-container">
+    <h2>Restaurantes</h2>  
+
+<div class="restaurant-grid">
+    <div
+      class="restaurant-card"
+      *ngFor="let restaurant of restaurants"
+      [routerLink]="['/restaurant', restaurant.id]"
+    >
+      <img
+        class="restaurant-image"
+        [src]="restaurant.image"
+        alt="Imagen del restaurante"
+      />
+  
+      <div class="card-content">
+        <h3>{{ restaurant.name }}</h3>
+        <button class="menu-btn">Ver menú</button>
+      </div>
+    </div>
+  </div>
